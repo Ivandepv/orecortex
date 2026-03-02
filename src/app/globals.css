@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   OreCortex Identity — Dark (night) theme  [default]
+   Navy blues from the crystal side + gold from the circuit side of the logo
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* RGB channel tuples for Tailwind opacity modifier support */
+  --ore-bg-rgb:        8  15  26;     /* #080F1A  deepest navy */
+  --ore-surface-rgb:   13 25  41;     /* #0D1929  panel navy */
+  --ore-elevated-rgb:  19 35  54;     /* #132336  raised element */
+  --ore-border-rgb:    30 52  80;     /* #1E3450  border line */
+  --ore-text-rgb:      221 232 244;   /* #DDE8F4  near-white */
+  --ore-muted-rgb:     148 178 202;   /* #94B2CA  readable steel — was too dark */
+  --ore-dim-rgb:       100 135 162;   /* #6487A2  secondary label — was near-invisible */
+  --ore-gold-rgb:      201 168 114;   /* #C9A872  ore gold (circuit) */
+  --ore-gold-dim-rgb:  122 96  53;    /* #7A6035  deep gold */
+
+  /* Plain hex for SVG & CSS gradients */
+  --ore-bg-hex:           #080F1A;
+  --ore-surface-hex:      #0D1929;
+  --ore-elevated-hex:     #132336;
+  --ore-border-hex:       #1E3450;
+  --ore-border-sub-hex:   #0F1E30;
+  --ore-text-hex:         #DDE8F4;
+  --ore-muted-hex:        #94B2CA;
+  --ore-dim-hex:          #6487A2;
+  --ore-gold-hex:         #C9A872;
+  --ore-gold-dim-hex:     #7A6035;
+
+  /* Semantic aliases kept for old CSS usage */
+  --color-surface:        var(--ore-bg-hex);
+  --color-surface-elevated: var(--ore-elevated-hex);
+  --color-border:         var(--ore-border-hex);
+  --color-text:           var(--ore-text-hex);
+  --color-text-muted:     var(--ore-muted-hex);
+  --color-brand:          var(--ore-gold-hex);
+  --color-success:        #34C87A;
+  --color-warning:        #E8A530;
+  --color-danger:         #E05555;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Light (day) theme
+   Soft steel-blue page, white surfaces, dark navy text, muted gold
+───────────────────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --ore-bg-rgb:        238 243 250;   /* #EEF3FA  light steel-blue */
+  --ore-surface-rgb:   255 255 255;   /* #FFFFFF  white cards */
+  --ore-elevated-rgb:  243 247 252;   /* #F3F7FC  hover/raised */
+  --ore-border-rgb:    200 217 235;   /* #C8D9EB  light border */
+  --ore-text-rgb:      13  25  41;    /* #0D1929  dark navy text */
+  --ore-muted-rgb:     55  85  110;   /* #37556E  readable on white — was too light */
+  --ore-dim-rgb:       100 125 148;   /* #647D94  secondary label on light */
+  --ore-gold-rgb:      138 99  40;    /* #8A6328  darker gold for light bg */
+  --ore-gold-dim-rgb:  201 168 114;   /* #C9A872  muted gold accent */
+
+  --ore-bg-hex:           #EEF3FA;
+  --ore-surface-hex:      #FFFFFF;
+  --ore-elevated-hex:     #F3F7FC;
+  --ore-border-hex:       #C8D9EB;
+  --ore-border-sub-hex:   #DCE8F5;
+  --ore-text-hex:         #0D1929;
+  --ore-muted-hex:        #37556E;
+  --ore-dim-hex:          #647D94;
+  --ore-gold-hex:         #8A6328;
+  --ore-gold-dim-hex:     #C9A872;
+
+  --color-surface:        var(--ore-bg-hex);
+  --color-surface-elevated: var(--ore-elevated-hex);
+  --color-border:         var(--ore-border-hex);
+  --color-text:           var(--ore-text-hex);
+  --color-text-muted:     var(--ore-muted-hex);
+  --color-brand:          var(--ore-gold-hex);
+  --color-success:        #1A9A55;
+  --color-warning:        #C57A10;
+  --color-danger:         #C83030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ore-bg-hex);
+  color: var(--ore-text-hex);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ore-bg-hex); }
+::-webkit-scrollbar-thumb { background: var(--ore-border-hex); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ore-muted-hex); }
+
+/* Glow effects */
+.glow-success { box-shadow: 0 0 20px rgba(34, 200, 122, 0.25); }
+.glow-danger  { box-shadow: 0 0 20px rgba(224, 85, 85, 0.25); }
+.glow-gold    { box-shadow: 0 0 20px rgba(201, 168, 114, 0.25); }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); }
+  50%       { opacity: 0.8; filter: drop-shadow(0 0 12px currentColor); }
+}
+@keyframes flow-dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes batch-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.1); }
+}
+
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-flow       { stroke-dasharray: 8 4; animation: flow-dash 1s linear infinite; }
+.animate-batch-pulse { animation: batch-pulse 1s ease-in-out infinite; }
+
+/* Number font */
+.font-mono { font-family: 'JetBrains Mono', monospace; }
