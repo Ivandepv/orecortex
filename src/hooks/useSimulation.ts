@@ -3,10 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { OreBatch, Equipment, PlantKPIs, Alert, SimulationState } from '@/types';
 
-const WS_URL =
-  typeof window !== 'undefined'
-    ? (process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8000/ws/simulation')
-    : 'ws://localhost:8000/ws/simulation';
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/ws/simulation';
 
 const INITIAL_KPIS: PlantKPIs = {
   total_savings_usd: 0,
@@ -46,6 +43,7 @@ export function useSimulation(): UseSimulationReturn {
   const [isRunning, setIsRunning] = useState(false);
   const [speed, setSpeedState] = useState(1.0);
   const [wsStatus, setWsStatus] = useState<WsStatus>('disconnected');
+  const [currentDecision, setCurrentDecision] = useState<OreBatch | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
 
@@ -85,6 +83,21 @@ export function useSimulation(): UseSimulationReturn {
           setAlerts(state.alerts);
           setIsRunning(state.is_running);
           setSpeedState(state.speed);
+
+          // Latch the most recent batch that received a decision at DECISION_POINT.
+          // A batch only sits there for one advance tick before moving on, so we
+          // capture it here and hold it — the panel stays populated between batches
+          // and updates as each new truck is decided.
+          const decided = state.batches.find(
+            (b) => b.position === 'DECISION_POINT' && b.decision !== null
+          );
+          if (decided) {
+            setCurrentDecision(decided);
+          }
+          // Clear on reset (backend sends an empty batch list).
+          if (state.batches.length === 0) {
+            setCurrentDecision(null);
+          }
         } catch (err) {
           console.error('[OreCortex] Failed to parse simulation state', err);
         }
@@ -116,10 +129,6 @@ export function useSimulation(): UseSimulationReturn {
   const stop = useCallback(() => send({ action: 'stop' }), [send]);
   const reset = useCallback(() => send({ action: 'reset' }), [send]);
   const setSpeed = useCallback((s: number) => send({ action: 'set_speed', speed: s }), [send]);
-
-  // Derive current decision: the batch sitting at DECISION_POINT
-  const currentDecision: OreBatch | null =
-    batches.find((b) => b.position === 'DECISION_POINT') ?? null;
 
   return {
     isRunning,

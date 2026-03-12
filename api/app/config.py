@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "OreCortex API"
     debug: bool = False
     cors_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
+    # Override on EC2: CORS_ORIGINS='["http://your-ec2-ip:3000"]'
 
     # Li₂CO₃ product economics (Bacadéhuachi, Sonora — Na₂SO₄ sulfation roasting)
     li2co3_price_usd_per_t: float = 20_000.0     # Li₂CO₃ spot price (early 2026)

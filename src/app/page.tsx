@@ -53,9 +53,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <footer className="text-center text-xs text-ore-dim py-1">
-          Based on Tesla Patent US 2021/0207243 A1 — Selective Extraction of Lithium from Clay Minerals
-        </footer>
+        
       </main>
     </div>
   );

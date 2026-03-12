@@ -1,6 +1,7 @@
 'use client';
 
 import type { OreBatch, Equipment, ProcessStage } from '@/types';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ProcessFlowDiagramProps {
   batches:   OreBatch[];
@@ -53,6 +54,8 @@ const statusColors: Record<string, string> = {
 };
 
 export function ProcessFlowDiagram({ batches, equipment }: ProcessFlowDiagramProps) {
+  const { t } = useLanguage();
+
   const getEquipmentStatus = (id: ProcessStage) =>
     equipment.find((e) => e.id === id)?.status ?? 'IDLE';
 
@@ -108,7 +111,7 @@ export function ProcessFlowDiagram({ batches, equipment }: ProcessFlowDiagramPro
           Bacadéhuachi — Sonora, México
         </text>
         <text x="575" y="60" textAnchor="middle" fill={C.muted} fontSize="11">
-          Na₂SO₄ Sulfation Roasting · 950 °C · Li₂CO₃ + K₂SO₄ products
+          {t('siteSubtitle')}
         </text>
 
         {/* Main process pipes */}
@@ -164,25 +167,25 @@ export function ProcessFlowDiagram({ batches, equipment }: ProcessFlowDiagramPro
         </g>
 
         {/* Equipment nodes */}
-        <EquipmentNode id="INTAKE"         label="Ore Intake"   icon="conveyor"    position={EQUIPMENT_POSITIONS.INTAKE}         status={getEquipmentStatus('INTAKE')}         params={getEquipmentParams('INTAKE')}         batch={getBatchAtPosition('INTAKE')} />
-        <EquipmentNode id="XRF_SENSOR"     label="XRF Analyzer" icon="sensor"      position={EQUIPMENT_POSITIONS.XRF_SENSOR}     status={getEquipmentStatus('XRF_SENSOR')}     params={getEquipmentParams('XRF_SENSOR')}     batch={getBatchAtPosition('XRF_SENSOR')} />
-        <EquipmentNode id="DECISION_POINT" label="AI Decision"  icon="brain"       position={EQUIPMENT_POSITIONS.DECISION_POINT} status={getEquipmentStatus('DECISION_POINT')} params={getEquipmentParams('DECISION_POINT')} batch={getBatchAtPosition('DECISION_POINT')} />
-        <EquipmentNode id="BENEFICIATION"  label="Beneficiation"icon="crusher"     position={EQUIPMENT_POSITIONS.BENEFICIATION}  status={getEquipmentStatus('BENEFICIATION')}  params={getEquipmentParams('BENEFICIATION')}  batch={getBatchAtPosition('BENEFICIATION')} />
-        <EquipmentNode id="KILN_ROASTER"   label="Kiln 950°C"   icon="kiln"        position={EQUIPMENT_POSITIONS.KILN_ROASTER}   status={getEquipmentStatus('KILN_ROASTER')}   params={getEquipmentParams('KILN_ROASTER')}   batch={getBatchAtPosition('KILN_ROASTER')} />
-        <EquipmentNode id="WATER_LEACH"    label="Water Leach"  icon="leach"       position={EQUIPMENT_POSITIONS.WATER_LEACH}    status={getEquipmentStatus('WATER_LEACH')}    params={getEquipmentParams('WATER_LEACH')}    batch={getBatchAtPosition('WATER_LEACH')} />
-        <EquipmentNode id="EVAPORATION"    label="Evaporation"  icon="evap"        position={EQUIPMENT_POSITIONS.EVAPORATION}    status={getEquipmentStatus('EVAPORATION')}    params={getEquipmentParams('EVAPORATION')}    batch={getBatchAtPosition('EVAPORATION')} />
-        <EquipmentNode id="LI_RECOVERY"    label="Li₂CO₃ + K"   icon="lirecov"     position={EQUIPMENT_POSITIONS.LI_RECOVERY}    status={getEquipmentStatus('LI_RECOVERY')}    params={getEquipmentParams('LI_RECOVERY')}    batch={getBatchAtPosition('LI_RECOVERY')} />
-        <EquipmentNode id="TAILINGS"       label="Tailings"     icon="tailings"    position={EQUIPMENT_POSITIONS.TAILINGS}       status={getEquipmentStatus('TAILINGS')}       params={getEquipmentParams('TAILINGS')}       batch={getBatchAtPosition('TAILINGS')} />
+        <EquipmentNode id="INTAKE"         label={t('oreIntake')}      icon="conveyor" position={EQUIPMENT_POSITIONS.INTAKE}         status={getEquipmentStatus('INTAKE')}         params={getEquipmentParams('INTAKE')}         batch={getBatchAtPosition('INTAKE')} />
+        <EquipmentNode id="XRF_SENSOR"     label={t('xrfAnalyzer')}    icon="sensor"   position={EQUIPMENT_POSITIONS.XRF_SENSOR}     status={getEquipmentStatus('XRF_SENSOR')}     params={getEquipmentParams('XRF_SENSOR')}     batch={getBatchAtPosition('XRF_SENSOR')} />
+        <EquipmentNode id="DECISION_POINT" label={t('aiDecisionNode')} icon="brain"    position={EQUIPMENT_POSITIONS.DECISION_POINT} status={getEquipmentStatus('DECISION_POINT')} params={getEquipmentParams('DECISION_POINT')} batch={getBatchAtPosition('DECISION_POINT')} />
+        <EquipmentNode id="BENEFICIATION"  label={t('beneficiation')}  icon="crusher"  position={EQUIPMENT_POSITIONS.BENEFICIATION}  status={getEquipmentStatus('BENEFICIATION')}  params={getEquipmentParams('BENEFICIATION')}  batch={getBatchAtPosition('BENEFICIATION')} />
+        <EquipmentNode id="KILN_ROASTER"   label={t('kiln950')}        icon="kiln"     position={EQUIPMENT_POSITIONS.KILN_ROASTER}   status={getEquipmentStatus('KILN_ROASTER')}   params={getEquipmentParams('KILN_ROASTER')}   batch={getBatchAtPosition('KILN_ROASTER')} />
+        <EquipmentNode id="WATER_LEACH"    label={t('waterLeach')}     icon="leach"    position={EQUIPMENT_POSITIONS.WATER_LEACH}    status={getEquipmentStatus('WATER_LEACH')}    params={getEquipmentParams('WATER_LEACH')}    batch={getBatchAtPosition('WATER_LEACH')} />
+        <EquipmentNode id="EVAPORATION"    label={t('evaporation')}    icon="evap"     position={EQUIPMENT_POSITIONS.EVAPORATION}    status={getEquipmentStatus('EVAPORATION')}    params={getEquipmentParams('EVAPORATION')}    batch={getBatchAtPosition('EVAPORATION')} />
+        <EquipmentNode id="LI_RECOVERY"    label={t('liRecovery')}     icon="lirecov"  position={EQUIPMENT_POSITIONS.LI_RECOVERY}    status={getEquipmentStatus('LI_RECOVERY')}    params={getEquipmentParams('LI_RECOVERY')}    batch={getBatchAtPosition('LI_RECOVERY')} />
+        <EquipmentNode id="TAILINGS"       label={t('tailings')}       icon="tailings" position={EQUIPMENT_POSITIONS.TAILINGS}       status={getEquipmentStatus('TAILINGS')}       params={getEquipmentParams('TAILINGS')}       batch={getBatchAtPosition('TAILINGS')} />
 
         {/* Legend */}
         <g transform="translate(30, 380)">
           <rect x="0" y="0" width="220" height="30" rx="6" fill={C.surface} fillOpacity="0.9" stroke={C.border} strokeWidth="0.5" />
           <circle cx="20"  cy="15" r="6" fill={C.gold} />
-          <text x="35"  y="19" fill={C.muted} fontSize="11">Active</text>
+          <text x="35"  y="19" fill={C.muted} fontSize="11">{t('legendActive')}</text>
           <circle cx="95"  cy="15" r="6" fill={C.idle} />
-          <text x="110" y="19" fill={C.muted} fontSize="11">Idle</text>
+          <text x="110" y="19" fill={C.muted} fontSize="11">{t('legendIdle')}</text>
           <circle cx="160" cy="15" r="6" fill={C.danger} />
-          <text x="175" y="19" fill={C.muted} fontSize="11">Reject</text>
+          <text x="175" y="19" fill={C.muted} fontSize="11">{t('legendReject')}</text>
         </g>
       </svg>
     </div>

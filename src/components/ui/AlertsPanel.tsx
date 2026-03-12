@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import { AlertCircle, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
 import type { Alert } from '@/types';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface AlertsPanelProps {
   alerts: Alert[];
@@ -47,21 +48,22 @@ function formatTime(timestamp: string): string {
 }
 
 export function AlertsPanel({ alerts, maxVisible = 5 }: AlertsPanelProps) {
+  const { t } = useLanguage();
   const visibleAlerts = alerts.slice(0, maxVisible);
 
   return (
     <div className="rounded-xl bg-ore-surface border border-ore-border/60 backdrop-blur-sm overflow-hidden shadow-sm">
       {/* Header */}
       <div className="px-4 py-3 border-b border-ore-border/40 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-ore-text">System Events</h3>
-        <span className="text-xs text-ore-muted">{alerts.length} total</span>
+        <h3 className="text-sm font-semibold text-ore-text">{t('systemEvents')}</h3>
+        <span className="text-xs text-ore-muted">{alerts.length} {t('totalCount')}</span>
       </div>
 
       {/* Alert list */}
       <div className="overflow-y-auto">
         {visibleAlerts.length === 0 ? (
           <div className="px-4 py-6 text-center text-ore-muted text-sm">
-            No events yet. Start the simulation.
+            {t('noEvents')}
           </div>
         ) : (
           <div className="divide-y divide-ore-border/20">

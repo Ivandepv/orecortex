@@ -4,7 +4,9 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { Play, Pause, RotateCcw, Gauge, Circle, Wifi, WifiOff } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageToggle } from './LanguageToggle';
 import { useTheme } from '@/hooks/useTheme';
+import { useLanguage } from '@/context/LanguageContext';
 import type { WsStatus } from '@/hooks/useSimulation';
 
 interface HeaderProps {
@@ -16,13 +18,6 @@ interface HeaderProps {
   onReset: () => void;
   onSpeedChange: (speed: number) => void;
 }
-
-const wsLabels: Record<WsStatus, string> = {
-  connecting:   'Connecting…',
-  connected:    'Connected',
-  disconnected: 'Disconnected',
-  error:        'API Error',
-};
 
 const wsColors: Record<WsStatus, string> = {
   connecting:   'text-amber-400 bg-amber-500/20',
@@ -41,7 +36,15 @@ export function Header({
   onSpeedChange,
 }: HeaderProps) {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const isConnected = wsStatus === 'connected';
+
+  const wsLabels: Record<WsStatus, string> = {
+    connecting:   t('connecting'),
+    connected:    t('connected'),
+    disconnected: t('disconnected'),
+    error:        t('apiError'),
+  };
 
   return (
     <header className="h-16 bg-ore-surface/90 border-b border-ore-border/60 backdrop-blur-sm px-6 flex items-center justify-between shadow-sm">
@@ -58,9 +61,7 @@ export function Header({
           />
           <div>
             <h1 className="text-lg font-bold text-ore-text tracking-tight">OreCortex</h1>
-            <p className="text-xs text-ore-muted -mt-0.5">
-              Li Clay Simulator — Bacadéhuachi, Sonora
-            </p>
+            <p className="text-xs text-ore-muted -mt-0.5">{t('subtitle')}</p>
           </div>
         </div>
 
@@ -79,7 +80,7 @@ export function Header({
               isRunning ? 'fill-emerald-400 animate-pulse' : 'fill-ore-dim'
             )}
           />
-          {isRunning ? 'LIVE' : 'PAUSED'}
+          {isRunning ? t('live') : t('paused')}
         </div>
 
         {/* API connection status */}
@@ -96,6 +97,9 @@ export function Header({
 
       {/* Controls */}
       <div className="flex items-center gap-3">
+        {/* Language toggle */}
+        <LanguageToggle />
+
         {/* Theme toggle */}
         <ThemeToggle theme={theme} onToggle={toggleTheme} />
 
@@ -126,9 +130,9 @@ export function Header({
           )}
         >
           {isRunning ? (
-            <><Pause className="w-4 h-4" />Pause</>
+            <><Pause className="w-4 h-4" />{t('pause')}</>
           ) : (
-            <><Play className="w-4 h-4" />Start</>
+            <><Play className="w-4 h-4" />{t('start')}</>
           )}
         </button>
 
@@ -139,7 +143,7 @@ export function Header({
           className="flex items-center gap-2 px-4 py-2 rounded-lg bg-ore-elevated border border-ore-border/40 text-ore-text hover:border-ore-border transition-all font-medium text-sm disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <RotateCcw className="w-4 h-4" />
-          Reset
+          {t('reset')}
         </button>
       </div>
     </header>

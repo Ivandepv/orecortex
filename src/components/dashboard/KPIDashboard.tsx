@@ -13,12 +13,15 @@ import {
 } from 'lucide-react';
 import type { PlantKPIs } from '@/types';
 import { formatCurrency } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface KPIDashboardProps {
   kpis: PlantKPIs;
 }
 
 export function KPIDashboard({ kpis }: KPIDashboardProps) {
+  const { t } = useLanguage();
+
   const energyMwh = kpis.energy_used_kwh / 1000;
   const energyLabel = energyMwh >= 1
     ? `${energyMwh.toFixed(2)} MWh`
@@ -26,9 +29,8 @@ export function KPIDashboard({ kpis }: KPIDashboardProps) {
 
   return (
     <div className="grid grid-cols-4 xl:grid-cols-8 gap-3">
-      {/* Avoided Losses */}
       <KPICard
-        title="Avoided Losses"
+        title={t('avoidedLosses')}
         value={formatCurrency(kpis.total_savings_usd)}
         icon={<DollarSign className="w-4 h-4" />}
         color="success"
@@ -36,9 +38,8 @@ export function KPIDashboard({ kpis }: KPIDashboardProps) {
         size="sm"
       />
 
-      {/* Total Profit */}
       <KPICard
-        title="Total Profit"
+        title={t('totalProfit')}
         value={formatCurrency(kpis.total_profit_usd)}
         icon={<TrendingUp className="w-4 h-4" />}
         color="brand"
@@ -46,9 +47,8 @@ export function KPIDashboard({ kpis }: KPIDashboardProps) {
         size="sm"
       />
 
-      {/* Avg Li Recovery */}
       <KPICard
-        title="Avg Li Recovery"
+        title={t('avgLiRecovery')}
         value={`${kpis.avg_recovery_pct.toFixed(1)}%`}
         icon={<Percent className="w-4 h-4" />}
         color="brand"
@@ -56,39 +56,35 @@ export function KPIDashboard({ kpis }: KPIDashboardProps) {
         size="sm"
       />
 
-      {/* Reject Rate */}
       <KPICard
-        title="Reject Rate"
+        title={t('rejectRate')}
         value={`${kpis.reject_rate_pct.toFixed(0)}%`}
-        unit={`${kpis.batches_rejected} batches`}
+        unit={`${kpis.batches_rejected} ${t('batches')}`}
         icon={<Cpu className="w-4 h-4" />}
         color="warning"
         size="sm"
       />
 
-      {/* Batches Processed */}
       <KPICard
-        title="Processed"
+        title={t('processed')}
         value={kpis.batches_processed}
-        unit="batches"
+        unit={t('batches')}
         icon={<CheckCircle2 className="w-4 h-4" />}
         color="success"
         size="sm"
       />
 
-      {/* Batches Rejected */}
       <KPICard
-        title="Rejected"
+        title={t('rejected')}
         value={kpis.batches_rejected}
-        unit={`of ${kpis.total_batches}`}
+        unit={`${t('of')} ${kpis.total_batches}`}
         icon={<XCircle className="w-4 h-4" />}
         color="danger"
         size="sm"
       />
 
-      {/* Energy Used */}
       <KPICard
-        title="Energy Used"
+        title={t('energyUsed')}
         value={energyLabel}
         icon={<Zap className="w-4 h-4" />}
         color="warning"
@@ -96,9 +92,8 @@ export function KPIDashboard({ kpis }: KPIDashboardProps) {
         size="sm"
       />
 
-      {/* Water Used */}
       <KPICard
-        title="Water Used"
+        title={t('waterUsed')}
         value={`${kpis.water_used_m3.toFixed(1)}`}
         unit="m³"
         icon={<Droplets className="w-4 h-4" />}
